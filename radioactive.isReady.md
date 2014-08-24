@@ -8,7 +8,7 @@ radioactive ->
     "..."
 ```
 
-For the case above you may want to use [[radioactive.ifReady()]] instead.
+For the case above you may want to use [[radioactive.ifReady]] instead.
 If pending can run both inside and outside an expression.
 
 ```coffee-script

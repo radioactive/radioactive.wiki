@@ -1,5 +1,4 @@
 
-
 # Summary
 
 * A Cell is similar to a Javascript Variable.
@@ -21,6 +20,10 @@ radioactive.react(function(){
 })
 setTimeout( function(){ name("Mike") }, 1000 );
 ```
+
+# Advanced Options
+
+
 
 # Cells as Callbacks
 

@@ -1,6 +1,14 @@
-Version 1.x
- * Integrate with as many UI frameworks ( consumers ) and Data APIs ( producers ) as possible
- * Improve API with feedback from integrators
+Version 0.x and prior
+ * Experiments
 
-Version 2.x
- * Core API freeze. Push as standard
+Version 1.x ( Beta / Preview )
+ * Initial feature-complete implementation
+ * Build initial community ( core contributors, integrators )
+ * Work on documentation and collateral
+ * Integrate with as many UI frameworks ( Consumers ) and Data APIs ( Publishers ) as possible
+ * Gather feedback
+ * Improve API
+ * Improve performance
+
+Version 2.x ( Stable )
+ * API freeze

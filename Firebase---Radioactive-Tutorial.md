@@ -2,7 +2,7 @@ We should publish this as guest post on the Firebase blog. So it should be self 
 
 Intro to Radioactive ( from a Firebase user's point of view ).
 
-Radioactive is a new API that aims to make working with data easier in Javascript. It unifies different types of datasources and exposes them as simple javascript expressions. You can forget about events and callbacks and write vanilla Javascript.
+Radioactive is a new and upcoming API that aims to make working with data easier in Javascript. It unifies different types of datasources and exposes them as simple javascript expressions. You can forget about events and callbacks and write vanilla Javascript. If data changes, everything is updated automatically.
 
 Get radioactive and radioactive-firebase.
 

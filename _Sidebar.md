@@ -1,4 +1,4 @@
-* Tutorial
+* [Tutorial](https://github.com/radioactive/radioactive/wiki/Tutorial)
 * API
   * consumer
     * [radioactive.react()](https://github.com/radioactive/radioactive/wiki/radioactive.react)

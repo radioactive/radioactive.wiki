@@ -1,4 +1,3 @@
-
 # Summary
 
 * A Cell is similar to a Javascript Variable.

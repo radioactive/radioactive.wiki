@@ -1,6 +1,9 @@
 * [Tutorial](https://github.com/radioactive/radioactive/wiki/Tutorial)
 * API
-  * consumer
+  * publish
+    * [radioactive.notifier()](https://github.com/radioactive/radioactive/wiki/radioactive.notifier)
+    * [radioactive.active()](https://github.com/radioactive/radioactive/wiki/radioactive.active)
+  * consume
     * [radioactive.react()](https://github.com/radioactive/radioactive/wiki/radioactive.react)
     * [radioactive.once()](https://github.com/radioactive/radioactive/wiki/radioactive.once)
     * [radioactive.stop()](https://github.com/radioactive/radioactive/wiki/radioactive.stop)
@@ -9,6 +12,3 @@
   * utility
     * [radioactive.cell()](https://github.com/radioactive/radioactive/wiki/radioactive.cell)
     * [radioactive.syncify()](https://github.com/radioactive/radioactive/wiki/radioactive.syncify)
-  * publisher
-    * [radioactive.notifier()](https://github.com/radioactive/radioactive/wiki/radioactive.notifier)
-    * [radioactive.active()](https://github.com/radioactive/radioactive/wiki/radioactive.active)

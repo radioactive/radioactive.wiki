@@ -1,3 +1,60 @@
+In this brief tutorial you will learn:
+
+* How to get the radioactive library
+* How to use radioactive to write better Javascript when dealing with data
+* How to integrate different datasources using the 
+
+# Running reactive code
+
+Radioactive can run code for us. We simply pass any function to radioactive.react().
+
+```javascript
+radioactive.react(function(){
+  console.log("Hello World");
+})
+```
+
+This will only run once. And then it will stop forever. Because we are not using any radioactive datasources.
+
+Let's use a built-in radioactive datasource called radioactive.time(). It simply returns the time. But its value changes every 1000ms aprox.
+
+```javascript
+radioactive.react(function(){
+  console.log("The time is " + radioactive.time() );
+})
+```
+
+The following snippet will run forever. Printing "The time is 00000000" over and over again every one second.
+Notice that there is nothing special about radioactive.time(). It is simply a Javascript function. In fact you can call it just like a normal function ( no need to wrap it inside radioactive.react() ).
+
+```javascript
+console.log("The time is " + radioactive.time() );
+```
+
+> Rule 1: Reactive datasources are plain old Javascript functions
+
+Since this is just a function, you can do as you please:
+
+```javascript
+function tomorrow(){ return radioactive.time() + 1000 * 60 * 60 * 24 }
+radioactive.react(function(){
+  console.log("Let's go our for lunch. How about " + tomorrow() + " ?" );
+})
+```
+
+Which also shows us another pretty neat rule:
+
+> Rule 2: Reactivity is transparently inherited
+
+The `tomorrow()` function inherited the reactive nature of radioactive.time(). If you were using multiple reactive datasources this would also work. No matter how many functions you place on top. Reactivity "bubbles up the stack" automatically if you wish.
+
+## Stopping a Loop
+
+So we have this loop running forever. How do we stop it?
+
+```javascript
+```
+
 
 
 Working with Radioactive is a 3 step process:
@@ -20,4 +77,3 @@ Let's take a look at each step:
 radioactive functions are 100% javascript functions
 
 # 3. 
-

@@ -50,10 +50,30 @@ The `tomorrow()` function inherited the reactive nature of radioactive.time(). I
 
 ## Stopping a Loop
 
-So we have this loop running forever. How do we stop it?
+So we have this loop running forever. You may be asking yourself. How do we stop it?
 
 ```javascript
+var limit = 10;
+radioactive.react(function(){
+  if ( limit-- == 0 ) radioactive.stop();
+  console.log("The current time is " + radioactive.time() );
+})
 ```
+
+Or alternatively:
+
+```javascript
+var stopper = radioactive.react(function(){
+  console.log("The current time is " + radioactive.time() );
+})
+setTimeout( stopper , 10000 );
+```
+
+In fact. Don't worry about stopping loops for now. We will talk about Reactive Loop Lifecycle in a while.
+But first, let's get to the fun part
+
+# Working With Different Datasources
+
 
 
 

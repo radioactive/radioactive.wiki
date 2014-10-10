@@ -95,12 +95,18 @@ radioactive.react(function(){
   var data1 = jsonp("").name
   // TODO: find an interesting example
 })
+```
 
 Notice how we are calling async services without using callbacks.
 
 At this point, a little warning is in place:
 
-> 
+> Only use Radioactive to work with services that READ data
+
+The reason is that you have no control as to how many times each service will be invoked under the covers.
+
+
+
 
 
 ```

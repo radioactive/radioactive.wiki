@@ -69,12 +69,40 @@ var stopper = radioactive.react(function(){
 setTimeout( stopper , 10000 );
 ```
 
-In fact. Don't worry about stopping loops for now. We will talk about Reactive Loop Lifecycle in a while.
+Don't worry about stopping loops for now. You rarely have to. We will talk about Reactive Loop Lifecycle in a while.
 But first, let's get to the fun part
 
 # Working With Different Datasources
 
+The true power of radioactive is appreciated when you have to work with any number of datasets ( which is usually the case for most developers ).
 
+Let's start with an Ajax call to a remote server.
+
+There are many ways of doing this.
+
+1. Use a specialized [third party module](https://github.com/radioactive/radioactive/wiki/Modules) for the library at hand ( like node's http, or jQuery ajax )
+2. Use [radioactive.syncify](https://github.com/radioactive/radioactive/wiki/radioactive.syncify) to transform an async datasource into a reactive function.
+
+We will go with number 2 + jQuery's super flexible Ajax support.
+
+```javascript
+var jsonp = radioactive.syncify(function( url, cb ){
+  $.ajax(...)
+})
+
+radioactive.react(function(){
+  var data1 = jsonp("").name
+  // TODO: find an interesting example
+})
+
+Notice how we are calling async services without using callbacks.
+
+At this point, a little warning is in place:
+
+> 
+
+
+```
 
 
 Working with Radioactive is a 3 step process:

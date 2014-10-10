@@ -24,7 +24,8 @@ radioactive.react(function(){
 })
 ```
 
-The following snippet will run forever. Printing "The time is 00000000" over and over again every one second.
+The previous snippet will run forever. Printing "The time is 00000000" over and over again every one second.
+
 Notice that there is nothing special about radioactive.time(). It is simply a Javascript function. In fact you can call it just like a normal function ( no need to wrap it inside radioactive.react() ).
 
 ```javascript

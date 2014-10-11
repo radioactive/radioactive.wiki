@@ -151,7 +151,7 @@ radioactive.react(function(){
 
 
 
-# Using Radioactive as an Async Management Library
+# Using Radioactive as an Async Flow Control Library
 
 Radioactive is deceptively simple. But it packs a lot of power. You can leverage it as a replacement for flow control libraries such as async, Step, etc.
 

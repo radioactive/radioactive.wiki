@@ -56,7 +56,12 @@ Notice how the `tomorrow()` function inherited the reactive nature of [radioacti
 
 These three rules are what make Radioactive's implementation of reactivity so powerful. You can completely forget about keeping track of which functions are reactive datasources and which ones are not. You just "write code". And then you let the [radioactive.react()](radioactive.react) loop figure out what to do and when.
 
-In fact. The boundary of where a reactive datasource starts and ends are blurry. If you compose two or three datasources, or if you nest a datasource within a function.
+In fact. The boundary of where a reactive datasource starts and ends are blurry. If you compose two or three datasources, or if you nest a datasource within a function, the outermost function is itself a datasource.
+
+Datasource is, in fact, just a name to identify functions whose main job is to return data and that no side effects
+
+> Rule 4: Reactivity should only be used on side-effect free functions. Radioactive is not meant for orchestrating code that modifies application state.
+
 
 ## Stopping a Loop
 

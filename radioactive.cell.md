@@ -47,7 +47,22 @@ $("#name-input").on("keyup", function(e){
 
 # Using Cells as Callbacks
 
+Cells also implement the Node.js style callback interface. 
 
+```javascript
+cell( error, value )
+```
+
+You can pass them directly as callbacks.
+
+```javascript
+var resultCell = radioactive.cell()
+// you can pass the cell directly as a callback
+asyncFunc( resultCell );
+// no need to wrap it around a superfluous callback
+asyncFunc( function( e, r ){ resultCell(e, r) } );
+
+```
 # Referential Transparency
 
 Cells are designed in such a way that they can be used interchangeably with regular functions. You can have a `name` cell representing the name of a user.

@@ -11,3 +11,5 @@ radioactive.once(function(){
   console.log( "Full name is " + r );
 })
 ```
+
+TODO: Instead of passing a callback you can use the returned object, which implements the "then()" method in conformance to [Promises/A+](https://promisesaplus.com/)

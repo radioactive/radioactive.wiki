@@ -151,14 +151,49 @@ Let's go back to using the `json()` reactive service we built at the beginning o
 
 ```javascript
 radioactive.once(function(){
-  var name = json("")
-  var lastname = json("")
+  var name     = json("http://.../.json")
+  var lastname = json("http://.../.json")
   return name + " " + lastname;
 }, function( e, r ){
 
 })
 ```
 
+The 'radioactive.once()' method allows you to run a block of code from top to bottom. You can pass a callback to receive the return value.
+Within this block you can any type of datasource including, obviously, async datasources.
+The above would be the equivalent of calling two async functions one after the other. But we don't have to deal with callbacks, events, etc. From our POV, they are just functions.
+
+What if you were to throw in a Firebase reference in there, or any other datasource?
+It would just work. Radioactive will wait until all the data arrives. 
+
+You can see the power of this.
+
+But wait. It gets better!
+
+## Parallelizing Async Requests
+
+What if you wanted to run a few async calls in parallel?
+Writing clean, blocking code makes it easier to write programs but you loose some control.
+
+```javascript
+radioactive.react(function(){
+  var fork = radioactive.fork();
+  var data1 = fork(function(){ return json() })
+  var data2 = fork(function(){ return json() })
+  fork.join()
+})
+```
+
+By the way. I think maybe this is a good time to comment that I actually prefer coffeescript over JS for these kind of things.
+
+```coffeescript
+radioactive.react ->
+  fork = radioactive.fork()
+  data1 = fork -> json()
+  data2 = fork -> json()
+  fork.join()
+  
+```
 
 
 

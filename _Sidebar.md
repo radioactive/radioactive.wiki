@@ -1,15 +1,16 @@
-* [Tutorial](https://github.com/radioactive/radioactive/wiki/Tutorial)
+* [Tutorial](Tutorial)
+* [Modules/Integrations](Modules)
 * API
-  * publish
-    * [radioactive.notifier()](https://github.com/radioactive/radioactive/wiki/radioactive.notifier)
-    * [radioactive.active()](https://github.com/radioactive/radioactive/wiki/radioactive.active)
-  * consume
-    * [radioactive.react()](https://github.com/radioactive/radioactive/wiki/radioactive.react)
-    * [radioactive.once()](https://github.com/radioactive/radioactive/wiki/radioactive.once)
-    * [radioactive.stop()](https://github.com/radioactive/radioactive/wiki/radioactive.stop)
-    * [radioactive.fork()](https://github.com/radioactive/radioactive/wiki/radioactive.fork)
-    * [radioactive.pending()](https://github.com/radioactive/radioactive/wiki/radioactive.pending)
+  * working with data
+    * [radioactive.react()](radioactive.react)
+    * [radioactive.once()](radioactive.once)
+    * [radioactive.stop()](radioactive.stop)
+    * [radioactive.fork()](radioactive.fork)
+    * [radioactive.pending()](radioactive.pending)
+  * publishing datasources ( [Publishing Guide](Publishing-Data) )
+    * [radioactive.notifier()](radioactive.notifier)
+    * [radioactive.active()](radioactive.active)
   * utility
-    * [radioactive.cell()](https://github.com/radioactive/radioactive/wiki/radioactive.cell)
-    * [radioactive.syncify()](https://github.com/radioactive/radioactive/wiki/radioactive.syncify)
+    * [radioactive.cell()](radioactive.cell)
+    * [radioactive.syncify()](radioactive.syncify)
   * [Typescript Definition](https://github.com/radioactive/radioactive/blob/master/radioactive.d.ts)

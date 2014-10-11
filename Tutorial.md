@@ -208,10 +208,26 @@ Let's explore all of them.
 
 ### Using Cells
 
-```javascript
+Whenever you need to integrate something into radioactive the catch-all solution is to put all the data into a [radioactive.cell](radioactive.cell) and let the cell do the heavy lifting. In fact, this is what several of the radioactive modules do under the covers.
 
+Let's use a cell to create a streaming datasource of values coming from a text input.
+
+```javascript
+var name = radioactive.cell("", { throttle: 300 });
+$("#name-input").on("keyup", function(e){
+  name( $(this).val() );
+});
 ```
 
+Notice that we are setting the cell's trottle to 300ms. This helps us restrict the amount of change notifications that the cell will send.
+
+Now we can use the cell as a datasource within a reactive loop:
+
+```javascript
+radioactive.react(function(){
+  console.log( "Your name is " + name() );
+})
+```
 
 
 # Using Radioactive as an Async Flow Control Library

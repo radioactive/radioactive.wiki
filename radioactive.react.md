@@ -1,19 +1,19 @@
 The [radioactive.react()](radioactive.react) loop is Radioactive's workhorse.
-You will find yourself creating tons of loops. And, in some cases, loops within loops.
+You will find yourself creating tons of loops. And, in some cases, loops within loops ( we will talk about that later on ).
+
+But first...
 
 # How does the loop work?
 
-In its most basic form, the loop runs from top to bottom. It will run once and then wait for a change notification. At that moment, it will run again.
+In its most basic form, a loop runs from top to bottom. It will then wait for a change notification. At that moment, it will run again.
 
-1. execute `expr`
-2. listen for a notification event
-3. as soon as this happens, go to (1)
+Sometimes, however, a loop will stop at an intermediate point. Before reaching the end of the block of code. This will happen whenever Radioactive is waiting from data to arrive from an async datasource.
 
-If the loop has to stop to wait for data to arrive from the server
+# Partial Executions
+
 
 
 # Lifecycle
-
 
 You may be wondering whether keeping all these loops alive is expensive. The answer is: it depends.
 

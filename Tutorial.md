@@ -82,16 +82,18 @@ But first, let's get to the fun part: Using async and streaming datasources.
 
 An async datasource is anything that takes a callback and returns a value ( or an error ) at a later point in time. For example an AJAX call to a remote server.
 
-.....
+As we promised, Radiaoctive allows you to see all types of datasources as synchronous javascript functions. And this applies to async functions as well of course.
 
-There are many ways of doing this.
+The first thing we need to do is to transform our async datasource into a reactive function. There are many ways of doing this.
 
 1. Use a specialized [third party module](https://github.com/radioactive/radioactive/wiki/Modules) for the library at hand ( like node's http, or jQuery ajax )
 2. Use [radioactive.syncify](https://github.com/radioactive/radioactive/wiki/radioactive.syncify) to transform an async datasource into a reactive function.
 
-We will go with number 2 + jQuery's super flexible Ajax support.
+We will go with number 2. Let's take jQuery's super flexible Ajax support and transform it into a reactive service.
 
 ```javascript
+// create a reactive service that calls jQuery AJAX under the covers
+// Using radioactive.syncify like this is a common pattern
 var jsonp = radioactive.syncify(function( url, cb ){
   $.ajax(...)
 })

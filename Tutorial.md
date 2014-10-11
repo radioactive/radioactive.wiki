@@ -97,14 +97,15 @@ The first thing we need to do is to transform our async datasource into a reacti
 We will go with number 2. Let's take jQuery's super flexible Ajax support and transform it into a reactive service.
 
 ```javascript
+
 // create a reactive service that calls jQuery AJAX under the covers
-// Using radioactive.syncify like this is a common pattern
-var jsonp = radioactive.syncify(function( url, cb ){
-  $.ajax(...)
+// Using radioactive.syncify to wrap async services like this is a common pattern
+var json = radioactive.syncify(function( url, cb ){
+  $.ajax( { dataType: "json", url: url, success: function( data ){ cb(null, data) } } )
 })
 
 radioactive.react(function(){
-  var data1 = jsonp("").name
+  var data1 = json("").name
   // TODO: find an interesting example
 })
 ```
@@ -209,4 +210,3 @@ get_names = ( ids, cb ) ->
     names
   , cb
 ```
-

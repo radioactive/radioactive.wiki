@@ -5,7 +5,7 @@
 * Each Cell can hold one value ( or one error ) at a time
 * You can set the value of a cell by using `cell.set( value )` or the shorthand `cell( value )`
 * You can then access the value by calling `cell.get()` or the shorthand `cell()`
-* If the value you passed when calling `cell.set( v )` was an `instanceof Error`, then calling `cell.get()` will result in that error being thrown
+* If the value you passed when calling `cell.set( v )` was an `instanceof Error`, then calling `cell.get()` **will result in that error being thrown**.
 
 Why would you use a cell instead of a regular variable?
 Because cells are automatically radioactive. They will notify whenever their contained value changes.
@@ -48,7 +48,10 @@ $("#name-input").on("keyup", function(e){
 # Using Cells as Callbacks
 
 
-
 # Referential Transparency
 
-Cells provide referential transparency. You can use simple non-reactive functions and swap them later on
+Cells are designed in such a way that they can be used interchangeably with regular functions. You can have a `name` cell representing the name of a user.
+You can later replace this name cell with a datasource.
+The datasource can be local, remote, or even a stream. It doesn't matter.
+
+This is a VERY powerful concept because it allows you to model the "Model To View" part of your app in terms of pure function transformations.

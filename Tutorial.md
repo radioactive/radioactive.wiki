@@ -166,10 +166,51 @@ radioactive.react(function(){
 })
 ```
 
-
 # Working with local data
 
+Common sources of local data are:
 
+* Mutable state that you need to 'react' to ( ex: the currently logged in user )
+* Streams of data ( ex: the value of an HTML Text Input )
+
+## Radioactive Cells
+
+Cells are radioactive's version of variables. A cell can store one value at a time. What's great about cells is that they are reactive datasources. Once their value changes, they notify. If you keep your mutable state on cells then you radioactive.react() loops will pick up any changes.
+
+
+```javascript
+// create two cells initialized to string values
+var name     = radioactive.cell('Bob')
+var lastname = radioactive.cell('Marley')
+
+// use them inside a reactive loop
+radioactive.react(function(){
+  console.log( name() + " " + lastname() )
+})
+
+// change the value of name in 5 seconds
+setTimeout( function(){
+  name("Homer")
+}, 5000 )
+
+```
+
+Cells are probably the single most useful feature of the library. You will find yourself using them all the time. You can [read more about cells here](radioactive.cell).
+
+## Using data from an HTML text input
+
+Reading data from the UI is definitely one of the most common use cases and there are many ways to go about this:
+* Using a pre-existing integration. For example radioactive-jquery
+* Doing it manually using cells
+
+Let's explore all of them.
+
+
+### Using Cells
+
+```javascript
+
+```
 
 
 

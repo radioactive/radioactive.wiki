@@ -1,12 +1,12 @@
 In this brief tutorial you will learn:
 
-* How to get the radioactive library
-* How to use radioactive to write better Javascript when dealing with data
-* How to integrate different datasources using the 
+* How to get/install the radioactive library
+* How to use radioactive to write better Javascript when dealing with data ( Consumer )
+* How to integrate different datasources using the API ( Publish )
 
 # Running reactive code
 
-Radioactive can run code for us. We simply pass any function to radioactive.react().
+Radioactive can run code for us. Just pass a javascript function to radioactive.react().
 
 ```javascript
 radioactive.react(function(){
@@ -14,9 +14,9 @@ radioactive.react(function(){
 })
 ```
 
-This will only run once. And then it will stop forever. Because we are not using any radioactive datasources.
+Radioactive will this code once from start to bottom. Just like expected.
 
-Let's use a built-in radioactive datasource called radioactive.time(). It simply returns the time. But its value changes every 1000ms aprox.
+Of course that's not all it can do. Let's use a built-in radioactive datasource called radioactive.time(). It simply returns the time. But its value changes every 1000ms aprox.
 
 ```javascript
 radioactive.react(function(){
@@ -24,17 +24,21 @@ radioactive.react(function(){
 })
 ```
 
-The previous snippet will run forever. Printing "The time is 00000000" over and over again every one second.
+The previous snippet will run once. And twice... ande keep on running forever.
+Printing "The time is 00000000" over and over again every one second.
 
-Notice that there is nothing special about radioactive.time(). It is simply a Javascript function. In fact you can call it just like a normal function ( no need to wrap it inside radioactive.react() ).
+This is because radioactive.time() is `reactive`. It's a special kind of function.
+Notice that there is nothing special about radioactive.time(). It looks like a normal Javascript function. In fact you call it outside of the reactive context and it will work just fine.
 
 ```javascript
 console.log("The time is " + radioactive.time() );
 ```
 
+This is the first rule:
+
 > Rule 1: Reactive datasources are plain old Javascript functions
 
-Since this is just a function, you can do as you please:
+Since datasources are just functions you can use them to do whatever it is you can do with a function. For example, call it within another function.
 
 ```javascript
 function tomorrow(){ return radioactive.time() + 1000 * 60 * 60 * 24 }
@@ -43,15 +47,15 @@ radioactive.react(function(){
 })
 ```
 
-Which also shows us another pretty neat rule:
+Notice how the `tomorrow()` function inherited the reactive nature of `radioactive.time()`. This is a very simple example ( one level deep, one nested function ) but the same is true for any number of levels and any number of combined reactive datasources. Reactivity "bubbles up the stack" automatically from one function to the next. 
 
-> Rule 2: Reactivity is transparently inherited
+> Rule 2: Reactivity is transparently inherited across function boundaries
 
-The `tomorrow()` function inherited the reactive nature of radioactive.time(). If you were using multiple reactive datasources this would also work. No matter how many functions you place on top. Reactivity "bubbles up the stack" automatically if you wish.
+These two rules are what make Radioactive's implementation of reactivity so powerful. You can completely forget about keeping track of which functions are reactive datasources and which ones are not. You just "write code". And then you let the `radioactive.react()` loop figure out what to do and when.
 
 ## Stopping a Loop
 
-So we have this loop running forever. You may be asking yourself. How do we stop it?
+You may be asking yourself: How do I stop a readioactive.react() loop?
 
 ```javascript
 var limit = 10;
@@ -70,14 +74,15 @@ var stopper = radioactive.react(function(){
 setTimeout( stopper , 10000 );
 ```
 
-Don't worry about stopping loops for now. You rarely have to. We will talk about Reactive Loop Lifecycle in a while.
-But first, let's get to the fun part
+However. Don't worry about stopping loops for now. You rarely have to and we will take a deeper look at the Reactive Loop Lifecycle in a while.
 
-# Working With Different Datasources
+But first, let's get to the fun part: Using async and streaming datasources.
 
-The true power of radioactive is appreciated when you have to work with any number of datasets ( which is usually the case for most developers ).
+# Working with Async Datasources
 
-Let's start with an Ajax call to a remote server.
+An async datasource is anything that takes a callback and returns a value ( or an error ) at a later point in time. For example an AJAX call to a remote server.
+
+.....
 
 There are many ways of doing this.
 

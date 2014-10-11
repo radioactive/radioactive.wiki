@@ -1,0 +1,1 @@
+`radioactive.once()` is just like radioactive.react but with one slight difference. It will only run once.

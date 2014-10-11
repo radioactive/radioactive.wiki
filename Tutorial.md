@@ -74,7 +74,7 @@ radioactive.react(function(){
 ```
 
 Care must be taken to put all side-effecting code **at the end of the block**.
-
+You will understand why in a while.
 
 ## Stopping a Loop
 

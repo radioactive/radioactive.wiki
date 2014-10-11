@@ -146,7 +146,7 @@ radioactive.react(function(){
 
 # Using Radioactive as an Async Management Library
 
-Radioactive is deceptively simple. But it packs a lot of power. You can even use it as a replacement for flow control libraries such as async, Step, etc.
+Radioactive is deceptively simple. But it packs a lot of power. You can leverage it as a replacement for flow control libraries such as async, Step, etc.
 
 Let's go back to using the `json()` reactive service we built at the beginning of this tutorial.
 
@@ -161,7 +161,7 @@ radioactive.once(function(){
 ```
 
 The 'radioactive.once()' method allows you to run a block of code from top to bottom. You can pass a callback to receive the return value.
-Within this block you can any type of datasource including, obviously, async datasources.
+Just as with `radioactive.react`, within this block you can any type of datasource including, obviously, async datasources.
 The above would be the equivalent of calling two async functions one after the other. But we don't have to deal with callbacks, events, etc. From our POV, they are just functions.
 
 What if you were to throw in a Firebase reference in there, or any other datasource?

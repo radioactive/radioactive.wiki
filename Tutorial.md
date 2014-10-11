@@ -28,7 +28,7 @@ In this case the code will run from top to bottom. Once. And that's it.
 But that's because there is nothing reactive about the code we just passed to radioactive.react.
 
 Let's see what happens if we pass it a reactive block of code. 
-For this we'll use a the built in [radioactive.time()](radioactive.time). It is a function that simply returns the time. But it is also reactive. Its value changes every 1000ms aprox.
+For this we'll use a the built in [radioactive.time()](radioactive.time). It is a function that simply returns the time. But it is also reactive: Its value changes every 1000ms aprox.
 
 ```javascript
 radioactive.react(function(){
@@ -36,10 +36,10 @@ radioactive.react(function(){
 })
 ```
 
-The previous snippet will run once. And twice... ande keep on running forever.
+The previous snippet will run once. And twice... and keep on running forever.
 Printing "The time is 00000000" over and over again every one second.
 
-This is because [radioactive.time()](radioactive.time) is `reactive`. Which is a fancy way of saying that it [plays by some rules](Publishing-Data) to tell us when its value changes. But from our point of view it is just a function ( all the "notification process" happens under the covers ).
+This is because [radioactive.time()](radioactive.time) is `reactive`. Which is a fancy way of saying that it notifies when its value changes. Actually. It doesn't notify "us". It talks directly to [radioactive.react](radioactive.react). But we don't need to deal with that. From our point of view it is just a plain javascript function.
 
 In fact you call it outside of the reactive context and it will work just fine. The notification process does not interfere with normal Javascript. It is only active when necessary.
 

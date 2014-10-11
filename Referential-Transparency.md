@@ -12,6 +12,9 @@ You can finally connect remote datasources.
 
 Your intermediate code - the code that transforms the data and draws the UI - does not need to know where things are coming from or how often they change.
 
-Radioactive allows you to code in a purely functional style.
+Bottomline:
+
+* Radioactive allows you to code in a purely functional style ( by declaring transformations )
+* Radioactive allows you to abstract yourself from where the data comes from
 
 Note: The reason cells are also functions is precisely this. So you don't have to deal with more than one way of referring to data.

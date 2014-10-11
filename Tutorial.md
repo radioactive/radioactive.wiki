@@ -41,7 +41,7 @@ Printing "The time is 00000000" over and over again every one second.
 
 This is because [radioactive.time()](radioactive.time) is `reactive`. Which is a fancy way of saying that it notifies when its value changes. Actually. It doesn't notify "us". It talks directly to [radioactive.react](radioactive.react). But we don't need to deal with that. From our point of view it is just a plain javascript function.
 
-In fact you call it outside of the reactive context and it will work just fine. The notification process does not interfere with normal Javascript. It is only active when necessary.
+In fact. If we call it outside of the reactive context and it will work just fine. The notification process does not interfere with normal Javascript. It is only active when necessary.
 
 ```javascript
 console.log("The time is " + radioactive.time() );

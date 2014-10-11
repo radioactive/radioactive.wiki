@@ -13,9 +13,10 @@ $ bower install radioactive
 $ npm install radioactive
 ```
 
-# Running Reactive Code
+# Your First Reactive Steps
 
-Radioactive can run code for us. Just pass a javascript function to [radioactive.react()](radioactive.react).
+Radioactive can run code inside a reactive context.
+Just pass a javascript function to [radioactive.react()](radioactive.react).
 
 ```javascript
 radioactive.react(function(){
@@ -23,9 +24,11 @@ radioactive.react(function(){
 })
 ```
 
-Radioactive will this code once from start to bottom. Just like expected.
+In this case the code will run from top to bottom. Once. And that's it. 
+But that's because there is nothing reactive about the code we just passed to radioactive.react.
 
-Of course that's not all it can do. Let's use a built-in radioactive datasource called [radioactive.time()](radioactive.time). It simply returns the time. But its value changes every 1000ms aprox.
+Let's see what happens if we pass it a reactive block of code. 
+For this we'll use a the built in [radioactive.time()](radioactive.time). It is a function that simply returns the time. But it is also reactive. Its value changes every 1000ms aprox.
 
 ```javascript
 radioactive.react(function(){

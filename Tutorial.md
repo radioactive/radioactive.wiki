@@ -27,7 +27,7 @@ radioactive.react(function(){
 The previous snippet will run once. And twice... ande keep on running forever.
 Printing "The time is 00000000" over and over again every one second.
 
-This is because radioactive.time() is `reactive`. Which is a fancy way of saying that it [plays by some rules](https://github.com/radioactive/radioactive/wiki/Publishing-Data) to tell us when its value changes. But from our point of view it is just a function ( all the "notification process" happens under the covers ).
+This is because radioactive.time() is `reactive`. Which is a fancy way of saying that it [plays by some rules](Publishing-Data) to tell us when its value changes. But from our point of view it is just a function ( all the "notification process" happens under the covers ).
 
 In fact you call it outside of the reactive context and it will work just fine. The notification process does not interfere with normal Javascript. It is only active when necessary.
 
@@ -91,8 +91,8 @@ As we promised, Radiaoctive allows you to see all types of datasources as synchr
 
 The first thing we need to do is to transform our async datasource into a reactive function. There are many ways of doing this.
 
-1. Use a specialized [third party module](https://github.com/radioactive/radioactive/wiki/Modules) for the library at hand ( like node's http, or jQuery ajax )
-2. Use [radioactive.syncify](https://github.com/radioactive/radioactive/wiki/radioactive.syncify) to transform an async datasource into a reactive function.
+1. Use a specialized [third party module](Modules) for the library at hand ( like node's http, or jQuery ajax )
+2. Use [radioactive.syncify](radioactive.syncify) to transform an async datasource into a reactive function.
 
 We will go with number 2. Let's take jQuery's super flexible Ajax support and transform it into a reactive service.
 

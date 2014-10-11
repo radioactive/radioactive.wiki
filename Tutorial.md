@@ -62,6 +62,19 @@ Datasource is, in fact, just a name to identify functions whose main job is to r
 
 > Rule 4: Reactivity should only be used on side-effect free functions. Radioactive is not meant for orchestrating code that modifies application state.
 
+## Modifying the UI from within a Loop
+
+How you use the loop is up to you. But a really common use case is to update the UI.
+If you are using jQuery, then you already know what to do:
+
+```javascript
+radioactive.react(function(){
+  $("#time").text("The time is " + radioactive.time() )
+})
+```
+
+Care must be taken to put all side-effecting code **at the end of the block**.
+
 
 ## Stopping a Loop
 

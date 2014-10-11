@@ -6,7 +6,7 @@ In this brief tutorial you will learn:
 
 # Running Reactive Code
 
-Radioactive can run code for us. Just pass a javascript function to radioactive.react().
+Radioactive can run code for us. Just pass a javascript function to [radioactive.react()](radioactive.react).
 
 ```javascript
 radioactive.react(function(){
@@ -16,7 +16,7 @@ radioactive.react(function(){
 
 Radioactive will this code once from start to bottom. Just like expected.
 
-Of course that's not all it can do. Let's use a built-in radioactive datasource called radioactive.time(). It simply returns the time. But its value changes every 1000ms aprox.
+Of course that's not all it can do. Let's use a built-in radioactive datasource called [radioactive.time()](radioactive.time). It simply returns the time. But its value changes every 1000ms aprox.
 
 ```javascript
 radioactive.react(function(){
@@ -27,7 +27,7 @@ radioactive.react(function(){
 The previous snippet will run once. And twice... ande keep on running forever.
 Printing "The time is 00000000" over and over again every one second.
 
-This is because radioactive.time() is `reactive`. Which is a fancy way of saying that it [plays by some rules](Publishing-Data) to tell us when its value changes. But from our point of view it is just a function ( all the "notification process" happens under the covers ).
+This is because [radioactive.time()](radioactive.time) is `reactive`. Which is a fancy way of saying that it [plays by some rules](Publishing-Data) to tell us when its value changes. But from our point of view it is just a function ( all the "notification process" happens under the covers ).
 
 In fact you call it outside of the reactive context and it will work just fine. The notification process does not interfere with normal Javascript. It is only active when necessary.
 
@@ -50,17 +50,17 @@ radioactive.react(function(){
 })
 ```
 
-Notice how the `tomorrow()` function inherited the reactive nature of `radioactive.time()`. This is a very simple example ( one level deep, one nested function ) but the same is true for any number of levels and any number of combined reactive datasources. Reactivity "bubbles up the stack" automatically from one function to the next. 
+Notice how the `tomorrow()` function inherited the reactive nature of [radioactive.time()](radioactive.time). This is a very simple example ( one level deep, one nested function ) but the same is true for any number of levels and any number of combined reactive datasources. Reactivity "bubbles up the stack" automatically from one function to the next. 
 
 > Rule 3: Reactivity is transitive across function boundaries
 
-These three rules are what make Radioactive's implementation of reactivity so powerful. You can completely forget about keeping track of which functions are reactive datasources and which ones are not. You just "write code". And then you let the `radioactive.react()` loop figure out what to do and when.
+These three rules are what make Radioactive's implementation of reactivity so powerful. You can completely forget about keeping track of which functions are reactive datasources and which ones are not. You just "write code". And then you let the [radioactive.react()](radioactive.react) loop figure out what to do and when.
 
 In fact. The boundary of where a reactive datasource starts and ends are blurry. If you compose two or three datasources, or if you nest a datasource within a function.
 
 ## Stopping a Loop
 
-You may be asking yourself: How do I stop a readioactive.react() loop?
+You may be asking yourself: How do I stop a [radioactive.react()](radioactive.react) loop?
 
 ```javascript
 var limit = 10;
@@ -160,7 +160,7 @@ radioactive.once(function(){
 })
 ```
 
-The 'radioactive.once()' method allows you to run a block of code from top to bottom. You can pass a callback to receive the return value.
+The [radioactive.once()](radioactive.once) method allows you to run a block of code from top to bottom. You can pass a callback to receive the return value.
 Just as with `radioactive.react`, within this block you can any type of datasource including, obviously, async datasources.
 The above would be the equivalent of calling two async functions one after the other. But we don't have to deal with callbacks, events, etc. From our POV, they are just functions.
 
@@ -186,7 +186,7 @@ radioactive.react(function(){
 })
 ```
 
-By the way. I think maybe this is a good time to comment that I actually prefer coffeescript over JS for these kind of things. The code below is easier to read:
+By the way. I think maybe this is a good time to comment that I actually prefer CoffeeScript over JS for these kind of things. The code below is easier to read:
 
 ```coffeescript
 radioactive.react ->
@@ -199,7 +199,7 @@ radioactive.react ->
 
 radioactive.fork() gives us more control over the order and timing of service execution.
 
-A real world example where forking makes a lot of sense is when mapping a collection over an async datasource. Again. I will use coffeescript for this one.
+A real world example where forking makes a lot of sense is when mapping a collection over an async datasource. Again. I will use CoffeeScript for this one.
 
 ```coffeescript
 get_names = ( ids, cb ) ->

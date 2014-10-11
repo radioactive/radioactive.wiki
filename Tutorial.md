@@ -1,8 +1,17 @@
 In this brief tutorial you will learn:
 
-* How to get/install the radioactive library
+* How to get/install radioactive.js
 * How to use radioactive to write better Javascript when dealing with data ( Consumer )
 * How to integrate different datasources using the API ( Publish )
+
+# Install
+
+```bash
+$ bower install radioactive
+```
+```bash
+$ npm install radioactive
+```
 
 # Running Reactive Code
 
@@ -140,7 +149,7 @@ Note: `radioactive.syncify` also supports services that return a valid [Promises
 
 # Working with Remote Streams of Data
 
-Another common source of data is one that is constantly changing. This could be the data from a text input, a remote API like Firebase, a Websocket connection, etc.
+Another common source of data is one that is *constantly changing*. This could be the data from a text input, a remote API like Firebase, a Websocket connection, etc.
 
 These kinds of datasources can also be brought into the Radioactive environment in a very transparent way.
 In this case we will use the [radioactive-firebase](https://github.com/radioactive/radioactive-firebase) module.

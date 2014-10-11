@@ -27,18 +27,21 @@ radioactive.react(function(){
 The previous snippet will run once. And twice... ande keep on running forever.
 Printing "The time is 00000000" over and over again every one second.
 
-This is because radioactive.time() is `reactive`. It's a special kind of function.
-Notice that there is nothing special about radioactive.time(). It looks like a normal Javascript function. In fact you call it outside of the reactive context and it will work just fine.
+This is because radioactive.time() is `reactive`. Which is a fancy way of saying that it [plays by some rules](https://github.com/radioactive/radioactive/wiki/Publishing-Data) to tell us when its value changes. But from our point of view it is just a function ( all the "notification process" happens under the covers ).
+
+In fact you call it outside of the reactive context and it will work just fine. The notification process does not interfere with normal Javascript. It is only active when necessary.
 
 ```javascript
 console.log("The time is " + radioactive.time() );
 ```
 
-This is the first rule:
+You just learnt the first two rules of reactive datasources 
 
-> Rule 1: Reactive datasources are plain old Javascript functions
+> Rule 1: All reactive datasources are valid javascript functions
 
-Since datasources are just functions you can use them to do whatever it is you can do with a function. For example, call it within another function.
+> Rule 2: All functions are valid reactive datasources. But only some of them know how to notify changes
+
+And since datasources are just functions you can use them to do whatever it is you can do with a function. For example, we can call our datasource within another function.
 
 ```javascript
 function tomorrow(){ return radioactive.time() + 1000 * 60 * 60 * 24 }
@@ -49,9 +52,11 @@ radioactive.react(function(){
 
 Notice how the `tomorrow()` function inherited the reactive nature of `radioactive.time()`. This is a very simple example ( one level deep, one nested function ) but the same is true for any number of levels and any number of combined reactive datasources. Reactivity "bubbles up the stack" automatically from one function to the next. 
 
-> Rule 2: Reactivity is transparently inherited across function boundaries
+> Rule 3: Reactivity is transitive across function boundaries
 
-These two rules are what make Radioactive's implementation of reactivity so powerful. You can completely forget about keeping track of which functions are reactive datasources and which ones are not. You just "write code". And then you let the `radioactive.react()` loop figure out what to do and when.
+These three rules are what make Radioactive's implementation of reactivity so powerful. You can completely forget about keeping track of which functions are reactive datasources and which ones are not. You just "write code". And then you let the `radioactive.react()` loop figure out what to do and when.
+
+In fact. The boundary of where a reactive datasource starts and ends are blurry. If you compose two or three datasources, or if you nest a datasource within a function.
 
 ## Stopping a Loop
 
@@ -106,11 +111,13 @@ radioactive.react(function(){
 
 Notice how we are calling async services without using callbacks.
 
-At this point, a little warning is in place:
+At this point, a little warning is in order:
 
 > Only use Radioactive to work with services that READ data
 
-The reason is that you have no control as to how many times each service will be invoked under the covers.
+The reason for the Read-only limitation is that you have `no control` as to how many times each service will be invoked under the covers. Or even when/if they will be invoked.
+
+TODO: Link to 
 
 
 

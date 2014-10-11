@@ -208,7 +208,7 @@ Let's explore all of them.
 
 ### Using Cells
 
-Whenever you need to integrate something into radioactive the catch-all solution is to put all the data into a [radioactive.cell](radioactive.cell) and let the cell do the heavy lifting. In fact, this is what several of the radioactive modules do under the covers.
+Whenever you need to integrate something into radioactive the catch-all solution is to put all the data into a [radioactive.cell](radioactive.cell) and let the cell do the heavy lifting. In fact, this is what several of the radioactive modules do under the covers and is a recommended best practice.
 
 Let's use a cell to create a streaming datasource of values coming from a text input.
 

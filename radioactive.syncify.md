@@ -25,6 +25,9 @@ Once you syncify an async function, the resulting function is a bit more involve
 
 You don't necessarily have to know this, but it is useful to understand how it works and, in some cases, you may need to configure the cache manually.
 
-TODO: Cache, polling, etc...
+# Cache
 
+# Polling
+
+# Manual Refresh
 

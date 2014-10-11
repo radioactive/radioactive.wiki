@@ -123,7 +123,7 @@ At this point, a little warning is in order:
 
 The reason for the Read-only limitation is that you have `no control` as to how many times each service will be invoked under the covers. Or even when it will be invoked.
 
-Note: Syncify also supports services that return a valid Promises/A+ object ( it must return an object with a .then() method ).
+Note: `radioactive.syncify` also supports services that return a valid [Promises/A+](https://promisesaplus.com/) "thennable" object ( it must have a `.then()` method ).
 
 # Working with Remote Streams of Data
 

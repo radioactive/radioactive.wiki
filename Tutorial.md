@@ -115,15 +115,53 @@ At this point, a little warning is in order:
 
 > Only use Radioactive to work with services that READ data
 
-The reason for the Read-only limitation is that you have `no control` as to how many times each service will be invoked under the covers. Or even when/if they will be invoked.
+The reason for the Read-only limitation is that you have `no control` as to how many times each service will be invoked under the covers. Or even when it will be invoked.
 
-TODO: Link to 
+# Working with Remote Streams of Data
 
+Another common source of data is one that is constantly changing. This could be the data from a text input, a remote API like Firebase, a Websocket connection, etc.
 
+These kinds of datasources can also be brought into the Radioactive environment in a very transparent way.
+In this case we will use the [radioactive-firebase](https://github.com/radioactive/radioactive-firebase) module.
 
-
-
+```bash
+bower install radioactive-firebase
 ```
+
+This module has a very minimal API. It simply adds `.get()` method to the Firebase class. This method let's you use any Firebase reference as a reactive datasource.
+
+```javascript
+radioactive.react(function(){
+  
+})
+```
+
+
+# Working with local data
+
+
+
+
+
+# Using Radioactive as an Async Management Library
+
+Radioactive is deceptively simple. But it packs a lot of power. You can even use it as a replacement for flow control libraries such as async, Step, etc.
+
+Let's go back to using the `json()` reactive service we built at the beginning of this tutorial.
+
+```javascript
+radioactive.once(function(){
+  var name = json("")
+  var lastname = json("")
+  return name + " " + lastname;
+}, function( e, r ){
+
+})
+```
+
+
+
+
 
 
 Working with Radioactive is a 3 step process:

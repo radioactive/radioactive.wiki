@@ -198,7 +198,14 @@ setTimeout( function(){
 
 ```
 
-Cells are probably the single most useful feature of the library. You will find yourself using them all the time. You can [read more about cells here](radioactive.cell).
+The API of a cell is very simple. But may seem strange at first.
+
+* In order to set a value, you call it as a function with one parameter:  `cell( value )`
+* In order to access this value, you call it as a function with no parameters: `cell( )`
+
+Why not use cell.get() and cell.set()? Well. It turns out there is actually [a very good reason](Referential-Transparency) for this. But that's a longer story. For now, suffice to say that cells were designed this way to help you build better apps.
+
+Cells are probably the single most useful feature of the library. You will find yourself using them all the time. I highly recommend you [read more about them later on](radioactive.cell).
 
 ## Using data from an HTML text input
 
@@ -299,3 +306,7 @@ get_names = ( ids, cb ) ->
     names
   , cb
 ```
+
+# Next Steps
+
+

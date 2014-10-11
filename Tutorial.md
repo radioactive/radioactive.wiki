@@ -207,5 +207,6 @@ get_names = ( ids, cb ) ->
     names = ids.map (id) ->  fork -> getName id
     fork.join()
     names
+  , cb
 ```
 

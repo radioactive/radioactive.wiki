@@ -1,6 +1,6 @@
 # Summary
 
-* A Cell is similar to a Javascript Variable.
+* A Cell is a "reactive variable"
 * You create cells by calling `radioactive.cell()`
 * Each Cell can hold one value ( or one error ) at a time
 * You can set the value of a cell by calling it as a function with one argument: `cell( value )`

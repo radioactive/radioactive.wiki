@@ -178,7 +178,7 @@ Common sources of local data are:
 
 ## Radioactive Cells
 
-Cells are radioactive's version of variables. A cell can store one value at a time. What's great about cells is that they are reactive datasources. Once their value changes, they notify. If you keep your mutable state on cells then you radioactive.react() loops will pick up any changes.
+Cells are radioactive's version of variables. A cell can store one value at a time. What's great about cells is that they are reactive datasources. Once their value changes, they notify. If you keep your mutable state on cells then your [radioactive.react()](radioactive.react) loops will pick up any changes.
 
 
 ```javascript

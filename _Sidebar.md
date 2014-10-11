@@ -1,5 +1,6 @@
 * [Tutorial](Tutorial)
 * [Modules/Integrations](Modules)
+* [Publishing Modules Guide](Publishing-Data)
 * API
   * working with data
     * [radioactive.react()](radioactive.react)
@@ -7,7 +8,7 @@
     * [radioactive.stop()](radioactive.stop)
     * [radioactive.fork()](radioactive.fork)
     * [radioactive.pending()](radioactive.pending)
-  * publishing datasources ( [Publishing Guide](Publishing-Data) )
+  * publishing datasources
     * [radioactive.notifier()](radioactive.notifier)
     * [radioactive.active()](radioactive.active)
   * utility

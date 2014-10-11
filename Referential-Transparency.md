@@ -14,4 +14,4 @@ Your intermediate code - the code that transforms the data and draws the UI - do
 
 Radioactive allows you to code in a purely functional style.
 
-Note: The reason cells are also functions is precisely this. So you don't have to deal with more than one type of accessing data.
+Note: The reason cells are also functions is precisely this. So you don't have to deal with more than one way of referring to data.

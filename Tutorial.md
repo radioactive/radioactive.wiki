@@ -124,7 +124,8 @@ The first thing we need to do is to transform our async datasource into a reacti
 1. Use a specialized [third party module](Modules) for the library at hand ( like node's http, or jQuery ajax )
 2. Use [radioactive.syncify](radioactive.syncify) to transform an async datasource into a reactive function.
 
-We will go with number 2. Let's take jQuery's super flexible Ajax support and transform it into a reactive service.
+We will go with number 2 since it is a more general technique. Once you see how easy `syncify` is you will be ready to integrate other async datasources.
+In this case, let's create a _syncified_ reactive service on top of jQuery.ajax.
 
 ```javascript
 

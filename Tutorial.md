@@ -166,7 +166,7 @@ The above would be the equivalent of calling two async functions one after the o
 What if you were to throw in a Firebase reference in there, or any other datasource?
 It would just work. Radioactive will wait until all the data arrives. 
 
-You can see the power of this.
+I hope you can see just how powerful this is.
 
 But wait. It gets better!
 
@@ -181,19 +181,31 @@ radioactive.react(function(){
   var data1 = fork(function(){ return json() })
   var data2 = fork(function(){ return json() })
   fork.join()
+  console.log( data1 + " " + data2 )
 })
 ```
 
-By the way. I think maybe this is a good time to comment that I actually prefer coffeescript over JS for these kind of things.
+By the way. I think maybe this is a good time to comment that I actually prefer coffeescript over JS for these kind of things. The code below is easier to read:
 
 ```coffeescript
 radioactive.react ->
-  fork = radioactive.fork()
-  data1 = fork -> json()
-  data2 = fork -> json()
-  fork.join()
-  
+  fork = radioactive.fork()  # we ask for a 'Forker'
+  data1 = fork -> json()     # run this expression in a fork. don't wait until it is ready and evaluate the next statement immediately
+  data2 = fork -> json()     # run this expression in another fork. skip on to the next statement
+  fork.join()                # wait until both forks are ready. don't go the next statement until that happens
+  console.log data1 + " " + data2 # at this point we have both values ( because we fork.join()ed on the previous line )
 ```
 
+radioactive.fork() gives us more control over the order and timing of service execution.
 
+A real world example where forking makes a lot of sense is when mapping a collection over an async datasource. Again. I will use coffeescript for this one.
+
+```coffeescript
+get_names = ( ids, cb ) ->
+  radioactive.once ->
+    fork = radioactive.fork()
+    names = ids.map (id) ->  fork -> getName id
+    fork.join()
+    names
+```
 

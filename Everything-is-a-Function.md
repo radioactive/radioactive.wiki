@@ -21,7 +21,7 @@ ajax( "http://foo.com/bar.json", function( err, res ){
 You can now do this:
 
 ```javascript
-var data = ajax( "http://foo.com/bar.json" )
+var data = ajax( "http://foo.com/bar.json" );
 ```
 
 In fact. Even radioactive's "variables" expose their data through a function like interface.

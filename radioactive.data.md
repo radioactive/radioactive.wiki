@@ -42,3 +42,14 @@ var name = radioactive.data('#input-id-selector', true);
 The UI element must exist at the time of cell creation. The cell will take its initial value from the value of the input.
 
 For more advanced UI datasources see the [third party modules](Modules).
+
+# Firebase Streams
+
+* Include the Firebase javascript client
+* Setup Authentication in the Firebase client if needed
+* Use radioactive.data passing a `firebaseio.com` URL
+
+```javascript
+radioactive.data("https://xxx.firebaseio.com/data");
+```
+

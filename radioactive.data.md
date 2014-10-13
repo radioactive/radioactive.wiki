@@ -4,6 +4,7 @@ While `radioactive` is designed to be a **low level API**, we decided include a 
 
 * AJAX/JSON datasources
 * HTML UI input elements
+* Firebase References
 
 Working with `radioactive.cell` and `radioactive.data` can get you a long way.
 

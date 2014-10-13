@@ -121,10 +121,11 @@ As we promised, Radiaoctive allows you to see all types of datasources as synchr
 
 The first thing we need to do is to transform our async datasource into a reactive function. There are many ways of doing this.
 
-1. Use a specialized [third party module](Modules) for the library at hand ( like node's http, or jQuery ajax )
-2. Use [radioactive.syncify](radioactive.syncify) to transform an async datasource into a reactive function.
+1. Use [radioactive.data](radioactive.data), which provides ready to use integrations with common datasources ( such as JSON + AJAX )
+2. Use a specialized [third party module](Modules) for the library at hand ( like node's http, or jQuery ajax )
+3. Use [radioactive.syncify](radioactive.syncify) to transform an async datasource into a reactive function.
 
-We will go with number 2 since it is a more general technique. Once you see how easy `syncify` is you will be ready to integrate other async datasources.
+We will go with number 3 since it is a more general technique. Once you see how easy `syncify` is you will be ready to integrate other async datasources.
 In this case, let's create a _syncified_ reactive service on top of jQuery.ajax.
 
 ```javascript

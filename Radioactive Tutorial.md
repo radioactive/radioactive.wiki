@@ -15,8 +15,9 @@ $ npm install radioactive
 
 # Your First Reactive Steps
 
-Radioactive can run code inside a reactive context.
-Just pass a javascript function to [radioactive.react()](radioactive.react).
+`radioactive.react` is the entry point to the radioactive environment.
+Just pass a javascript function to [radioactive.react()](radioactive.react)
+and see what happens.
 
 ```javascript
 radioactive.react(function(){
@@ -27,8 +28,9 @@ radioactive.react(function(){
 In this case the code will run from top to bottom. Once. And that's it. 
 But that's because there is nothing reactive about the code we just passed to radioactive.react.
 
-Let's see what happens if we pass it a reactive block of code. 
-For this we'll use a the built in [radioactive.time()](radioactive.time). It is a function that simply returns the time. But it is also reactive: Its value changes every 1000ms aprox.
+Let's see what happens if we pass it a "reactive" block of code. 
+A block of code becomes reactive if it has any reactive functions in it.
+Let's use a the built in [radioactive.time()](radioactive.time). It is a function that simply returns the time. But it is also reactive: Its value changes every 1000ms aprox.
 
 ```javascript
 radioactive.react(function(){

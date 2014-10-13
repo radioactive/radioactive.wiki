@@ -14,4 +14,5 @@
   * utility
     * [radioactive.cell()](radioactive.cell)
     * [radioactive.syncify()](radioactive.syncify)
+    * [radioactive.data()](radioactive.data)
   * [Typescript Definition](https://github.com/radioactive/radioactive/blob/master/radioactive.d.ts)

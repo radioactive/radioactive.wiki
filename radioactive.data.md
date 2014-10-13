@@ -1,6 +1,4 @@
-`radioactive.data` provides an easy way to bring data into radioactive.
-You can usually start coding your apps and rely on radioactive.data for the basic integrations.
-As your requirements grow you can move into more advanced patterns and third party modules.
+While `radioactive` is designed to be a low level API, we decided to go ahead and include a few popular datasources. This allows you to get started writing you app without thinking too much about the underlying integrations. As your requirements grow you can move into more advanced patterns and third party modules.
 
 `radioactive.data` provides simple strategies for:
 
@@ -15,12 +13,22 @@ Working with `radioactive.cell` and `radioactive.data` can get you a long way.
 
 # HTML UI Elements
 
+## Streaming data from the UI
+
 * `radioactive.data('#input-id-selector')`
 * `radioactive.data('.input-class-selector')`
 * `radioactive.data(inputElement)`
 
-# HTML UI Elements ( Bidirectional Cells )
+##  Bidirectional Streams ( binding data INTO the UI )
+
+Passing true as a second argument will cause radioactive to give you a bidirectional [radioactive.cell](radioactive.cell) back.
+
+You can use this cell to both read and write data.
 
 ```javascript
 var name = radioactive.data('#input-id-selector', true);
 ```
+
+The UI element must exist at the time of cell creation. The cell will take its initial value from the value of the input.
+
+For more advanced UI datasources see the [third party modules](Modules).

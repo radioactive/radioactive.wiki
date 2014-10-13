@@ -11,6 +11,15 @@ Working with `radioactive.cell` and `radioactive.data` can get you a long way.
 
 `radioactive.data(url)`
 
+Proxies to [jQuery.getJSON()](http://api.jquery.com/jquery.getjson/)
+
+```javascript
+  var images = radioactive.data("http://api.flickr.com/services/feeds/photos_public.gne?jsoncallback=?",{
+    tags: "mount rainier",
+    tagmode: "any",
+    format: "json"
+  })
+```
 # HTML UI Elements
 
 ## Streaming data from the UI

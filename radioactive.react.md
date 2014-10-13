@@ -1,7 +1,5 @@
 The [radioactive.react()](radioactive.react) loop is Radioactive's workhorse.
-You will find yourself creating tons of loops. And, in some cases, loops within loops ( we will talk about that later on ).
-
-But first...
+You will find yourself creating tons of loops. And, in some cases, loops within loops.
 
 # How does the loop work?
 

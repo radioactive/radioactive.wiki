@@ -1,6 +1,6 @@
 While `radioactive` is designed to be a **low level API**, we decided include a few popular datasources. This allows you to get started writing you app without thinking too much about the underlying integrations. As your requirements grow you can move into more advanced patterns and [third party modules](Modules).
 
-`radioactive.data` provides simple strategies for:
+`radioactive.data` provides out of the box support for:
 
 * AJAX/JSON datasources
 * HTML UI input elements

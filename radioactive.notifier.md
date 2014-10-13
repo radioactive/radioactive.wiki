@@ -43,5 +43,5 @@ function getTimeReactive(){
 }
 ```
 
-In the previous example, the passed block of code will not be called if `radioactive.active()` is false
+In the previous example, the passed block of code will not be called if [radioactive.active()](radioactive.active) is false
 

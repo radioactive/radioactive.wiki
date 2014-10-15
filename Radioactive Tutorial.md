@@ -1,8 +1,3 @@
-In this brief tutorial you will learn:
-
-* How to get/install radioactive.js
-* How to use radioactive to write better Javascript when dealing with data ( Consumer )
-* How to integrate different datasources using the API ( Publish )
 
 # Install
 

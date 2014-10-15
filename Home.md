@@ -1,1 +1,2 @@
-Welcome to the radioactive wiki!
+
+[Radioactive Tutorial](Radioactive-Tutorial)

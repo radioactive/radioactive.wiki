@@ -1,6 +1,4 @@
 * [Radioactive Tutorial](Radioactive-Tutorial)
-* [Modules/Integrations](Modules)
-* [Publishing Modules Guide](Publishing-Data)
 * API
   * working with data
     * [radioactive.react()](radioactive.react)

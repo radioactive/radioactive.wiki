@@ -1,0 +1,2 @@
+radioactive.rx lets you expose an Rx.Observable as a radioactive expression and viceversa.
+Docs are coming. In the meantime check out the [unit tests](https://github.com/radioactive/radioactive/blob/master/test/radioactive.rx.tests.coffee).

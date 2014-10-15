@@ -16,4 +16,5 @@
     * [radioactive.syncify()](radioactive.syncify)
     * [radioactive.data()](radioactive.data)
     * [radioactive.rx()](radioactive.rx)
+    * [radioactive.connect()](radioactive.connect)
   * [Typescript Definition](https://github.com/radioactive/radioactive/blob/master/radioactive.d.ts)

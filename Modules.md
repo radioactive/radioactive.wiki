@@ -4,8 +4,8 @@ The integration code is so small that, for now, we are just throwing them into t
 
 | What                       | Module ( Github Repo ) | Author(s) | Description |
 |----------------------------|--------------------|-----------|-------------|
-| Firebase ( Publisher ) | [radioactive-firebase](/radioactive/radioactive-firebase) | @aldonline ||
-| RxJS | [radioactive-rx](/radioactive/radioactive-rx) |  @aldonline | Reactive Extensions for Javascript |
+| Firebase ( Publisher ) | use radioactive.data for now | @aldonline ||
+| RxJS | use radioactive.data for now |  @aldonline | Reactive Extensions for Javascript |
 | Promises     | TODO       |           |             |
 | jQuery       | TODO       |           |             |
 | Node fs      | TODO       |           |             |

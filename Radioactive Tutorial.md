@@ -66,13 +66,13 @@ radioactive.react(function(){
 
 Notice how the `tomorrow()` function inherited the reactive nature of [radioactive.time()](radioactive.time). This is a very simple example ( one level deep, one nested function ) but the same is true for any number of levels and any number of combined reactive datasources. Reactivity "bubbles up the stack" automatically from one function to the next. 
 
-> Rule 3: Reactivity is transitive across function boundaries
+> Rule 3: Reactivity is transparently transitive across function boundaries
 
 These three rules are what make Radioactive's implementation of reactivity so powerful. You can completely forget about keeping track of which functions are reactive datasources and which ones are not. You just "write code". And then you let the [radioactive.react()](radioactive.react) loop figure out what to do and when.
 
-In fact. The boundary of where a reactive datasource starts and ends are blurry. If you compose two or three datasources, or if you nest a datasource within a function, the outermost function is itself a datasource.
+In fact. The boundary of where a reactive datasource starts and ends are blurry. If you compose two or three datasources, or if you nest a datasource within a function, the outermost function is itself a datasource (?).
 
-Datasource is, in fact, just a name to identify functions whose main job is to return data and that no side effects
+Datasource is, in fact, just a name to identify functions whose main job is to return data and that no side effects. Which reminds me of another rule:
 
 > Rule 4: Reactivity should only be used on side-effect free functions. Radioactive is not meant for orchestrating code that modifies application state.
 
@@ -124,10 +124,20 @@ As we promised, Radiaoctive allows you to see all types of datasources as synchr
 The first thing we need to do is to transform our async datasource into a reactive function. There are many ways of doing this.
 
 1. Use [radioactive.data](radioactive.data), which provides ready to use integrations with common datasources ( such as JSON + AJAX )
-2. Use a specialized [third party module](Modules) for the library at hand ( like node's http, or jQuery ajax )
-3. Use [radioactive.syncify](radioactive.syncify) to transform an async datasource into a reactive function.
+2. Use [radioactive.syncify](radioactive.syncify) to transform an async datasource into a reactive function.
+3. Use a specialized [third party module](Modules) for the library at hand ( like node's http, or jQuery ajax )
 
-We will go with number 3 since it is a more general technique. Once you see how easy `syncify` is you will be ready to integrate other async datasources.
+## Using radioactive.data
+
+```javascript
+radioactive.react(function(){
+  console.log( radioactive.data("http://foo.com/bar.json") );
+})
+```
+
+## Using radioactive.syncify to wrap an async call
+
+This is a very general technique. Once you see how easy `syncify` is you will be ready to integrate other async datasources.
 In this case, let's create a _syncified_ reactive service on top of jQuery.ajax.
 
 ```javascript
@@ -146,7 +156,7 @@ radioactive.react(function(){
 
 Notice how we are calling async services without using callbacks.
 
-At this point, a little warning is in order:
+At this point, a little reminder is in order:
 
 > Only use Radioactive to work with services that READ data
 
@@ -287,5 +297,4 @@ radioactive.react(function(){
 ```
 
 # Next Steps
-
 

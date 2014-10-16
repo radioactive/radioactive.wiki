@@ -3,19 +3,27 @@ Docs are coming. In the meantime check out the [unit tests](https://github.com/r
 
 # Expr to Rx.Observable
 
-`radioactive.rx( expr: Function ) : Rx.Observable`
+```typescript
+radioactive.rx( expr: Function ) : Rx.Observable
+```
 
 
 # Rx.Observable to Expr
 
-`radioactive.rx( obs: Rx.Observable ) : Function`
-
+```typescript
+radioactive.rx( obs: Rx.Observable ) : Function
+```
 
 # Rx.Observable to Expr and Back
 
-`radioactive.rx( obs: Rx.Observable, ( expr: Function ) => void ) : Rx.Observable`
+```typescript
+radioactive.rx( obs: Rx.Observable, ( expr: Function ) => void ) : Rx.Observable
+```
 
 
 #  Expr to Rx.Observable and Back
 
-`radioactive.rx( expr: Function, ( obs: Rx.Observable ) => void ) : Function`
+```typescript
+radioactive.rx( expr: Function, ( obs: Rx.Observable ) => void ) : Function
+```
+

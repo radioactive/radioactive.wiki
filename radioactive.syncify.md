@@ -8,7 +8,7 @@ This is how you would normally use syncify:
 var asyncFunc = function( param1, param2, callback ){ /* ... */ } 
 var syncifiedFunc = radioactive.syncify( asyncFunc )
 radioactive.react(function(){
-  var result = asyncFunc( "param1", "param2" )
+  var result = syncifiedFunc( "param1", "param2" )
 })
 ```
 
@@ -17,7 +17,7 @@ Or:
 ```javascript
 var syncifiedFunc = radioactive.syncify( function( param1, param2, callback ){ /* ... */ }  )
 radioactive.react(function(){
-  var result = asyncFunc( "param1", "param2" )
+  var result = syncifiedFunc( "param1", "param2" )
 })
 ```
 
